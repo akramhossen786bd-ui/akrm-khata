@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://*.google.com; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; frame-src https://*.firebaseapp.com https://accounts.google.com https://*.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com https://api.coingecko.com https://open.er-api.com https://api.gdeltproject.org; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#142b52">
-<meta name="app-version" content="3.0.5">
+<meta name="app-version" content="3.0.8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>AKRM হিসাবের খাতা</title>
@@ -387,6 +387,7 @@ body.home-gold .row,body.home-gold .cash,body.home-gold .sum{box-shadow:0 1px 3p
  <div class="top-tools no-print"><input id="globalSearch" type="search" placeholder="Search customer / supplier / phone" autocomplete="off"><span id="digitalClock" aria-live="off">00:00:00</span></div>
  <div id="noticeBar" class="banner no-print" style="background:var(--mag);color:#fff" hidden></div>
  <div id="updBanner" class="banner no-print" hidden></div>
+ <div id="bkBar" class="banner no-print" style="background:#fde68a;color:#111" hidden></div>
  <main id="view"></main>
 </div>
 
@@ -401,7 +402,7 @@ body.home-gold .row,body.home-gold .cash,body.home-gold .sum{box-shadow:0 1px 3p
 
 <script>
 (()=>{'use strict';
-const APP_VERSION='3.0.5';
+const APP_VERSION='3.0.8';
 const LS_DATA='hk_data_v1',LS_UI='hk_ui_v1',LS_FAIL='hk_fail_v1',LS_UPD='hk_upd_v1';
 const DEFAULT_NAME='AKRM Khata';
 const CAN_CRYPTO=!!(window.crypto&&window.crypto.subtle);
@@ -422,7 +423,7 @@ bn:{slips:'ইনভয়েস',staff:'এইচআর ও পেরোল (HR
 en:{slips:'Invoices',staff:'HR & Payroll',home:'Home',reports:'Reports',settings:'Settings',language:'Language',night:'Night mode',toGet:'Total to receive',toGive:'Total to pay',customers:'Customers',suppliers:'Suppliers',search:'Search name or phone',addNote:'+ / − Note',empty:'Nothing here yet. Tap the button below.',emptySearch:'No results.',newEntry:'New entry',editEntry:'Edit entry',type:'Type',name:'Name',phone:'Phone',amount:'Amount',date:'Date',note:'Note (optional)',save:'Save',cancel:'Cancel',edit:'Edit',del:'Delete',dueC:'Gave on credit',paidC:'Received payment',dueS:'Took on credit',paidS:'Paid',direction:'Entry type',balance:'Current balance',toReceive:'To receive',toPay:'To pay',advance:'Advance',settled:'Settled',txns:'Transactions',noTxn:'No transactions',statement:'Statement',print:'Print / PDF',call:'Call',back:'← Back',editPerson:'Edit profile',cDelTxn:'Delete this entry?',cDelPerson:'Delete this person and all their entries?',deleted:'Deleted',saved:'Saved',eName:'Enter a name',eAmount:'Enter a valid amount',eDate:'Enter a valid date',rDay:'Daily',rMonth:'Monthly',rRange:'Date range',from:'From',to:'To',curTotals:'Current totals',periodAct:'Activity in period',byPerson:'By person',byDate:'By date',exportCsv:'Download CSV',noAct:'No entries in this period',due:'Credit',paid:'Paid',net:'Net',shopName:'Shop / owner name',theme:'Theme',light:'Light',dark:'Dark',system:'System',currency:'Currency symbol',security:'Security',pinOn:'PIN on (AES-256 encryption)',pinOff:'PIN off — data not encrypted',setPin:'Set PIN',changePin:'Change PIN',removePin:'Turn PIN off',autoLock:'Auto-lock',off:'Off',min:'min',pinNew:'New 6-digit PIN',pinNew2:'Repeat PIN',pinCur:'Current PIN',pinMis:'PINs do not match',pinBad:'PIN must be exactly 6 digits',pinSet:'PIN enabled',pinRm:'PIN turned off',pinWrong:'Wrong PIN',unlock:'Unlock',enterPin:'Enter PIN',wait:'Too many attempts. Wait: ',sec:'sec',left:'Attempts left: ',forgot:'Forgot your PIN? Contact support',noCrypto:'Encryption not supported here (needs HTTPS or localhost)',lockNow:'Lock now',pinWarn:'If you forget the PIN, data cannot be recovered — keep backups.',backup:'Backup & restore',expBackup:'Download backup (JSON)',resBackup:'Restore from backup',backupWarn:'Backup files are not encrypted; store them safely.',resConfirm:'This replaces all current data. Continue?',resOk:'Restore complete',resBad:'Invalid file',danger:'Danger zone',wipe:'Erase all data',wipeConfirm:'All data will be erased forever. Sure?',wiped:'All data erased',updates:'Updates',version:'Version',chkUpd:'Check for update',checking:'Checking…',upToDate:'You are on the latest version',newVer:'New version available: ',updNow:'Update now',updFile:'Auto-check does not work when the file is opened directly. Host it free (e.g. GitHub Pages) to enable updates. Updating never deletes data.',updFail:'Could not check now; check your internet',saveErr:'NOT saved! Download a backup (storage blocked/full?)',autoSaved:'Auto-saved',netTitle:'Total (receive − pay)',cashTitle:'Total cash (in hand)',cashIn:'Received from customers',cashOut:'Paid to suppliers',cashHint:'Cash = customer payments − supplier payments. Opening balances and credit are not counted as cash.',sms:'Message (SMS)',addNumber:'Add phone number',support:'Support',chatT:'Chat help',histT:'History (activity)',helpT:'Helpline',send:'Send',chatPh:'Type your question…',chatGreet:'Hello! I am the app helper. Tap a question below or type your own.',chatFallback:'I do not have an answer for that. Please use the helpline or WhatsApp below.',humanWa:'Chat with support on WhatsApp',humanText:'I need help — AKRM KHATA app',helpline:'Helpline number',supportWa:'WhatsApp support number',noNumber:'Add a helpline or WhatsApp number to enable the call, message and chat buttons.',clearChat:'Clear chat',clearLog:'Clear history',noHistory:'No activity yet',notifT:'Notifications',notifOn:'On',notifOff:'Off',turnOn:'Turn on',turnOff:'Turn off',notifAllow:'Allow browser permission',notifTest:'Test notification',notifTestT:'AKRM KHATA',notifTestB:'Notifications are working',notifUnsupported:'System notifications are not supported here — notices will show inside the app',notifDenied:'Permission not granted — enable notifications in browser settings',notifPermOk:'Browser permission granted',notifPermNo:'Browser permission not granted yet',notifNote:'A due summary shows once a day when you open the app. No notifications arrive while the app is closed (that needs a server).',notifOnMsg:'Notifications on',dailyTitle:'Daily summary',dueCount:'customers owe you',lgNew:'Added',lgTxn:'Entry',lgEditTxn:'Entry edited',lgDelTxn:'Entry deleted',lgDelPerson:'Person deleted',lgEditPerson:'Person edited',lgBackup:'Backup downloaded',lgSettings:'Support numbers changed',prevBal:'Previous balance',newTotal:'New total',calcHint:'Plus (+) = credit given, minus (−) = payment received.',printed:'Printed on',total:'Total',newPerson:'New customer / supplier',addPhoto:'Add photo',removePhoto:'Remove photo',pickContact:'Pick from phonebook',noContacts:'Contact picker not supported here — type the number',openBal:'Previous balance (opening)',hintC:'This amount will be added as "to receive"',hintS:'This amount will be added as "to pay"',obNote:'Opening balance',confirmSave:'Confirm / Save',dupFound:'Existing person found: ',dupAsk:'This person already exists. Add to the existing one instead of creating a new one?',photoBad:'Could not read the image'}
 };
 /* ---------- ui prefs ---------- */
-function loadUI(){let u={};try{u=JSON.parse(localStorage.getItem(LS_UI)||'{}')||{}}catch(e){}return{lang:u.lang==='bn'?'bn':'en',theme:['light','dark','system'].includes(u.theme)?u.theme:'system',autoLock:[0,1,2,5,10].includes(u.autoLock)?u.autoLock:2,pinAsked:!!u.pinAsked,notif:u.notif===undefined?true:!!u.notif,lastNotif:typeof u.lastNotif==='string'?u.lastNotif.slice(0,10):'',pinLen:u.pinLen===4||u.pinLen===5?u.pinLen:6,signupAsked:!!u.signupAsked}}
+function loadUI(){let u={};try{u=JSON.parse(localStorage.getItem(LS_UI)||'{}')||{}}catch(e){}return{lang:u.lang==='bn'?'bn':'en',theme:['light','dark','system'].includes(u.theme)?u.theme:'system',autoLock:[0,1,2,5,10].includes(u.autoLock)?u.autoLock:2,pinAsked:!!u.pinAsked,notif:u.notif===undefined?true:!!u.notif,lastNotif:typeof u.lastNotif==='string'?u.lastNotif.slice(0,10):'',pinLen:u.pinLen===4||u.pinLen===5?u.pinLen:6,signupAsked:!!u.signupAsked,backupDays:[0,1,3,7,15,30].includes(u.backupDays)?u.backupDays:7,lastBackup:Number(u.lastBackup)>0?Number(u.lastBackup):0,bkSnooze:Number(u.bkSnooze)>0?Number(u.bkSnooze):0,cloud:!!u.cloud,cloudAt:Number(u.cloudAt)>0?Number(u.cloudAt):0,cloudChunks:Math.min(200,Math.max(0,Number(u.cloudChunks)||0)),cloudErr:typeof u.cloudErr==='string'?u.cloudErr.slice(0,160):''}}
 const saveUI=()=>{try{localStorage.setItem(LS_UI,JSON.stringify(ui))}catch(e){}};
 const PH_E=['Basic Salary','Medical Allowance','House Rent','TA / DA','Other Allowance','Motorcycle Allowance'],PH_D=["Provident Fund (Employee's)",'Employee Welfare'];
 function phSan(v){const f=(a,d)=>Array.isArray(a)?a.slice(0,15).map(x=>String(x||'').trim().slice(0,40)).filter(Boolean):d;return{e:f(v&&v.e,PH_E),d:f(v&&v.d,PH_D)}}
@@ -487,7 +488,7 @@ const FB_CFG={apiKey:"AIzaSyBHua_FuUxHhdJLOGriniQfSRyGfMJoGKs",authDomain:"akrm-
 async function googleSignIn(){
  const FA=await import('https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-app.js'),AU=await import('https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-auth.js');
  const app=FA.getApps().length?FA.getApps()[0]:FA.initializeApp(FB_CFG),auth=AU.getAuth(app),pr=new AU.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
- const u=(await AU.signInWithPopup(auth,pr)).user;try{await AU.signOut(auth)}catch(e){}
+ const u=(await AU.signInWithPopup(auth,pr)).user;if(!ui.cloud){try{await AU.signOut(auth)}catch(e){}}
  if(!u.email||!u.emailVerified)throw{code:'email-not-verified'};
  return{name:clip(u.displayName||'',60),email:clip(u.email,100)}}
 function googleErr(e){const c=String(e&&e.code||e&&e.message||'');
@@ -507,13 +508,13 @@ const validEmail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 const langSeg=()=>`<div class="seg2"><button type="button" class="${ui.lang==='bn'?'on':''}" data-act="setLang" data-v="bn">বাংলা</button><button type="button" class="${ui.lang==='en'?'on':''}" data-act="setLang" data-v="en">English</button></div>`;
 function showSignup(msg){const l=$('#lock'),old=$('#lock form[data-form=signup]'),v=n=>esc(old?old.elements[n].value:n==='email'?getAcc()?.email||'':n==='name'?getAcc()?.name||'':'');
  const pin=(n,lab)=>`<input name="${n}" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="${lab}" value="${v(n)}" required>`;
- const html=`<form class="lockbox" data-form="signup" novalidate data-gmail="${esc(old?.dataset.gmail||'')}"><img class="lk-logo" src="${LOGO}" alt="AKRM Khata"><div class="lk-tag">${L('সাইন আপ','Sign up')}</div><input name="name" maxlength="60" placeholder="${L('আপনার নাম','Your name')}" value="${v('name')}" required><input name="email" type="email" maxlength="100" autocomplete="email" placeholder="${L('ইমেইল (Gmail)','Email (Gmail)')}" value="${v('email')}" required><button class="btn" type="button" data-act="googleFill">🔵 ${L('Google দিয়ে ইমেইল যাচাই করুন','Verify email with Google')}</button><p class="gok pos"></p>${pin('new',L('৬ সংখ্যার PIN','6-digit PIN'))}${pin('new2',L('PIN আবার লিখুন','Repeat PIN'))}<button class="btn pri" type="submit">${L('অ্যাকাউন্ট তৈরি করুন','Create account')}</button><button class="btn" type="button" data-act="skipSignup">${L('এখন নয়','Not now')}</button><p class="neg">${esc(msg||'')}</p><p class="mut">${L('ইমেইল ও PIN এই ফোনেই থাকে। আপনার আগের হিসাব মুছবে না। PIN ভুলে গেলে ডেটা খোলা যাবে না, তাই ব্যাকআপ রাখুন।','Email and PIN stay on this device. Existing records are kept. A forgotten PIN cannot be recovered, so keep a backup.')}</p>${langSeg()}</form>`;
+ const html=`<form class="lockbox" data-form="signup" novalidate data-gmail="${esc(old?.dataset.gmail||'')}"><img class="lk-logo" src="${LOGO}" alt="AKRM Khata"><div class="lk-tag">${L('সাইন আপ','Sign up')}</div><input name="name" maxlength="60" placeholder="${L('আপনার নাম','Your name')}" value="${v('name')}" required><input name="email" type="email" maxlength="100" autocomplete="email" placeholder="${L('ইমেইল (Gmail)','Email (Gmail)')}" value="${v('email')}" required><button class="btn" type="button" data-act="googleFill">🔵 ${L('Google দিয়ে ইমেইল যাচাই করুন','Verify email with Google')}</button><p class="gok pos"></p>${pin('new',L('৬ সংখ্যার PIN','6-digit PIN'))}${pin('new2',L('PIN আবার লিখুন','Repeat PIN'))}<button class="btn pri" type="submit">${L('অ্যাকাউন্ট তৈরি করুন','Create account')}</button><button class="btn" type="button" data-act="forgotPin">${L('আগের ডাটা ফেরত আনুন (Gmail)','Restore earlier data (Gmail)')}</button><button class="btn" type="button" data-act="skipSignup">${L('এখন নয়','Not now')}</button><p class="neg">${esc(msg||'')}</p><p class="mut">${L('ইমেইল ও PIN এই ফোনেই থাকে। আপনার আগের হিসাব মুছবে না। PIN ভুলে গেলে ডেটা খোলা যাবে না, তাই ব্যাকআপ রাখুন।','Email and PIN stay on this device. Existing records are kept. A forgotten PIN cannot be recovered, so keep a backup.')}</p>${langSeg()}</form>`;
  l.hidden=false;l.innerHTML=html}
 function enterApp(){$('#lock').hidden=true;$('#lock').innerHTML='';lastActive=Date.now();render();autoCheck();showWelcome()}
 async function submitSignup(f){if(!state||submitSignup.busy)return;const fd=new FormData(f),name=clip(fd.get('name'),60),email=clip(fd.get('email'),100),ver=!!f.dataset.gmail&&f.dataset.gmail===email,a=toAscii(fd.get('new')),b=toAscii(fd.get('new2'));
  if(!name)return showSignup(t('eName'));if(!validEmail(email))return showSignup(L('সঠিক ইমেইল দিন','Enter a valid email'));if(!/^\d{6}$/.test(a))return showSignup(t('pinBad'));if(a!==b)return showSignup(t('pinMis'));
  submitSignup.busy=true;try{const salt=crypto.getRandomValues(new Uint8Array(16));const key=await derive(a,salt);cryptoSalt=salt;cryptoKey=key;await save();setAcc(name,email,ver);ui.pinLen=6;ui.pinAsked=ui.signupAsked=true;saveUI();enterApp()}finally{submitSignup.busy=false}}
-function showLock(msg){const l=$('#lock'),acc=getAcc();l.hidden=false;l.innerHTML=`<form class="lockbox" data-form="unlock"><img class="lk-logo" src="${LOGO}" alt="AKRM Khata"><div class="lk-tag">${L('লগইন','Log in')}</div>${acc?`<p><b>${esc(acc.name)}</b></p><input type="email" value="${esc(acc.email)}" readonly tabindex="-1" aria-label="Email">${acc.verified?`<p class="pos">✔ ${L('Google দ্বারা যাচাইকৃত','Verified by Google')}</p>`:''}`:''}<p class="mut">${L('PIN লিখলেই নিজে আনলক হবে','Type your PIN and it unlocks by itself')}</p><input name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="${esc(t('enterPin'))}" required><button class="btn pri" type="submit">${esc(t('unlock'))}</button><p class="neg">${esc(msg||'')}</p><p class="mut">${L('PIN ভুলে গেলে ইমেইল দিয়ে ফেরত আনা যায় না। আগের ব্যাকআপ থেকে ডেটা আনতে হবে।','A forgotten PIN cannot be reset by email. Restore from a saved backup.')}</p>${langSeg()}</form>`;const i=$('#lock input[name=pin]');if(i)i.focus()}
+function showLock(msg){const l=$('#lock'),acc=getAcc();l.hidden=false;l.innerHTML=`<form class="lockbox" data-form="unlock"><img class="lk-logo" src="${LOGO}" alt="AKRM Khata"><div class="lk-tag">${L('লগইন','Log in')}</div>${acc?`<p><b>${esc(acc.name)}</b></p><input type="email" value="${esc(acc.email)}" readonly aria-label="Email" style="user-select:text;-webkit-user-select:text">${acc.verified?`<p class="pos">✔ ${L('Google দ্বারা যাচাইকৃত','Verified by Google')}</p>`:''}<p class="mut">${L('ইমেইল বদলাতে লগইনের পর Settings → Account এ বদলান।','To change email: log in, then Settings → Account.')}</p>`:''}<p class="mut">${L('PIN লিখলেই নিজে আনলক হবে','Type your PIN and it unlocks by itself')}</p><input name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="${esc(t('enterPin'))}" required><button class="btn pri" type="submit">${esc(t('unlock'))}</button><p class="neg">${esc(msg||'')}</p><button class="btn" type="button" data-act="forgotPin">${L('PIN ভুলে গেছেন?','Forgot PIN?')}</button><p class="mut">${L('ক্লাউড ব্যাকআপ চালু থাকলে Gmail দিয়ে নতুন PIN সেট করে ডাটা ফেরত আনা যায়।','If cloud backup was on, you can set a new PIN with your Gmail and get your data back.')}</p>${langSeg()}</form>`;const i=$('#lock input[name=pin]');if(i)i.focus()}
 function logout(){if(cryptoKey&&state){lock();return}toast(L('লগআউট করতে আগে PIN চালু করুন','Turn on a PIN first to log out'));if(CAN_CRYPTO)openPin('set')}
 function showWelcome(){if(document.getElementById('welcome'))return;const w=document.createElement('div');w.id='welcome';w.innerHTML='<div class="wl-in"><div class="wl-a">Welcome</div><div class="wl-b">to</div><div class="wl-c">AKRM</div></div><div class="wl-f">আমার হিসাব, আমার কাছে।</div>';document.body.appendChild(w);const done=()=>{w.classList.add('out');setTimeout(()=>w.remove(),500)};w.addEventListener('click',done);setTimeout(done,2800)}
 function lock(){if(!cryptoKey||!state)return;state=null;cryptoKey=null;cryptoSalt=null;closeModal();closeDrawer();$('#view').innerHTML='';closeDoc();closeAsk();$('#updBanner').hidden=true;showLock('')}
@@ -671,7 +672,7 @@ function viewSettings(){
  <div class="card"><label>${esc(t('language'))}</label><div class="seg2">${sb('setLang','bn',ui.lang,'বাংলা')}${sb('setLang','en',ui.lang,'English')}</div><label>${esc(t('theme'))}</label><div class="seg2">${sb('setTheme','light',ui.theme,esc(t('light')))}${sb('setTheme','dark',ui.theme,esc(t('dark')))}${sb('setTheme','system',ui.theme,esc(t('system')))}</div></div>
  <div class="card"><h3>${esc(t('security'))}</h3><p>${esc(pin?t('pinOn'):t('pinOff'))}</p>${!CAN_CRYPTO?`<p class="mut">${esc(t('noCrypto'))}</p>`:pin?`<button class="btn" data-act="changePin">${esc(t('changePin'))}</button><button class="btn dng" data-act="removePin">${esc(t('removePin'))}</button><label>${esc(t('autoLock'))}</label><select data-set="autoLock">${[0,1,2,5,10].map(n=>`<option value="${n}" ${ui.autoLock===n?'selected':''}>${n?dg(n)+' '+esc(t('min')):esc(t('off'))}</option>`).join('')}</select><button class="btn" data-act="lockNow">${esc(t('lockNow'))}</button>`:`<button class="btn pri" data-act="setPin">${esc(t('setPin'))}</button>`}<p class="mut">${esc(t('pinWarn'))}</p></div>
  <div class="card"><h3>📱 ${L('স্মার্ট টপ-আপ অ্যাডমিন','Smart Top-Up Admin')}</h3><p class="smart-note">${L('Smart Top-Up বর্তমানে Inactive / Coming Soon। Admin Panel ও API Configuration ভবিষ্যৎ Backend-এর মাধ্যমে নিরাপদভাবে যুক্ত হবে।','Smart Top-Up is currently Inactive / Coming Soon. Admin Panel and API configuration will be securely connected through the future backend.')}</p><button class="btn" data-act="nav" data-v="topup">${L('Smart Top-Up Dashboard খুলুন','Open Smart Top-Up Dashboard')}</button></div>
- <div class="card"><h3>${L('ব্যাকআপ ডাউনলোড','Download backup')}</h3><button class="btn" data-act="exportBackup">${esc(t('expBackup'))}</button><p class="mut">${L('নিরাপদ স্থানে ব্যাকআপ রাখুন।','Keep your backup in a secure place.')}</p></div>
+ ${cloudCard()}<div class="card"><h3>${L('ব্যাকআপ ডাউনলোড','Download backup')}</h3><button class="btn" data-act="exportBackup">${esc(t('expBackup'))}</button><p class="mut">${L('নিরাপদ স্থানে ব্যাকআপ রাখুন।','Keep your backup in a secure place.')}</p><p class="mut">${L('শেষ ব্যাকআপ','Last backup')}: ${ui.lastBackup?esc(dstr(ui.lastBackup)):L('এখনো নেওয়া হয়নি','never')}</p><label>${L('ব্যাকআপ রিমাইন্ডার (কত দিন পরপর)','Backup reminder (every … days)')}</label><div class="seg2">${[1,3,7,15,30,0].map(n=>`<button type="button" class="${ui.backupDays===n?'on':''}" data-act="setBkDays" data-v="${n}">${n?dg(n):L('বন্ধ','Off')}</button>`).join('')}</div></div>
  <div class="card"><h3>${esc(t('notifT'))}</h3><p>${esc(ui.notif?t('notifOn'):t('notifOff'))}</p><button class="btn ${ui.notif?'':'pri'}" data-act="toggleNotif">${esc(ui.notif?t('turnOff'):t('turnOn'))}</button><button class="btn" data-act="askNotifPerm">${esc(t('notifAllow'))}</button><button class="btn" data-act="testNotif">${esc(t('notifTest'))}</button><p class="mut">${esc(notifStatus())}</p><p class="mut">${esc(t('notifNote'))}</p></div>
 
  
@@ -991,7 +992,13 @@ async function askNotifPerm(){
 function notifStatus(){return !notifOK()?t('notifUnsupported'):Notification.permission==='granted'?t('notifPermOk'):Notification.permission==='denied'?t('notifDenied'):t('notifPermNo')}
 
 /* ---------- backup / update ---------- */
-function exportBackup(){logEv(t('lgBackup'));save();download('hishab-backup-'+todayStr()+'.json',JSON.stringify({app:'hishab-khata',version:APP_VERSION,data:state}),'application/json')}
+const dstr=ts=>{const x=new Date(ts);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+function backupBar(){const b=$('#bkBar');if(!b)return;b.hidden=true;
+ if(!state||!ui.backupDays||!(state.people.length||state.txns.length)||Date.now()<ui.bkSnooze)return;
+ const lb=Math.max(ui.lastBackup,ui.cloud?ui.cloudAt:0),days=lb?Math.floor((Date.now()-lb)/864e5):-1;
+ if(lb&&days<ui.backupDays)return;
+ b.innerHTML='<span>⚠ '+(lb?L(days+' দিন ধরে ব্যাকআপ নেওয়া হয়নি',days+' days since your last backup'):L('এখনো ব্যাকআপ নেওয়া হয়নি','No backup taken yet'))+'</span><span><button data-act="exportBackup">'+L('এখনই নিন','Back up now')+'</button> <button data-act="bkLater">'+L('পরে','Later')+'</button></span>';b.hidden=false}
+function exportBackup(){ui.lastBackup=Date.now();ui.bkSnooze=0;saveUI();backupBar();logEv(t('lgBackup'));save();download('hishab-backup-'+todayStr()+'.json',JSON.stringify({app:'hishab-khata',version:APP_VERSION,data:state}),'application/json')}
 function restoreFile(file){
  if(!file||file.size>20e6)return toast(t('resBad'));
  const r=new FileReader();r.onload=()=>{let d=null;try{const j=JSON.parse(r.result);const raw=j&&j.data?j.data:j;if(raw&&typeof raw==='object'&&Array.isArray(raw.people))d=sanitizeState(raw)}catch(e){}
@@ -1355,9 +1362,17 @@ document.addEventListener('click',e=>{
  case'newPerson':if(v==='supplier'||v==='customer')tab=v;openNewPerson();break;
  case'delPerson':{const q=state.people.find(x=>x.id===nav.pid);if(!q)break;const b=balances()[q.id],warn=b?`⚠️ ${L('সতর্কতা: হিসাব এখনো বাকি আছে','Warning: balance is not settled')}: ${amtInfo(q,b).label} ${plain(b)}\n\n`:'';ask(warn+q.name+'\n'+t('cDelPerson')+'\n'+L('রিসাইকেল বিন থেকে পরে ফিরিয়ে আনা যাবে।','You can restore it later from the Recycle Bin.'),()=>{const dp=state.people.find(x=>x.id===nav.pid);if(dp){state.trash.unshift({id:uid(),kind:'person',deletedAt:Date.now(),data:{...dp},txns:state.txns.filter(x=>x.personId===dp.id).map(x=>({...x}))});logEv(t('lgDelPerson')+': '+dp.name);state.txns=state.txns.filter(x=>x.personId!==nav.pid);state.people=state.people.filter(x=>x.id!==nav.pid);save();go(secView(dp.type));toast(t('deleted'))}},t('del'));break}
  case'skipSignup':ui.pinAsked=ui.signupAsked=true;saveUI();enterApp();break;
- case'saveAcc':{const n=$('#accName').value,m=clip($('#accEmail').value,100);if(!validEmail(m)){toast(L('সঠিক ইমেইল দিন','Enter a valid email'));break}setAcc(n,m,getAcc()?.verified&&getAcc().email===m);toast(t('saved'));break}
+ case'saveAcc':{const n=$('#accName').value,m=clip($('#accEmail').value,100);if(!validEmail(m)){toast(L('সঠিক ইমেইল দিন','Enter a valid email'));break}setAcc(n,m,!!(getAcc()?.verified&&getAcc().email===m));toast(t('saved'));render();break}
  case'googleFill':googleVerify(el,true);break;
  case'googleVerify':googleVerify(el,false);break;
+ case'forgotPin':showRecover('',1);break;
+ case'recoverGo':recoverGo(el);break;
+ case'recoverBack':recoverBack();break;
+ case'cloudOn':cloudOn(el);break;
+ case'cloudNow':cloudNow(el);break;
+ case'cloudRestore':cloudRestore(el);break;
+ case'cloudOff':cloudOff();break;
+ case'cloudDelete':cloudDelete(el);break;
  case'openSignup':showSignup('');break;
  case'installApp':installApp();break;
  case'setLang':ui.lang=v==='en'?'en':'bn';saveUI();if($('#lock form[data-form=signup]'))showSignup('');else if(state){render();closeDrawer()}else showLock('');break;
@@ -1370,7 +1385,9 @@ document.addEventListener('click',e=>{
  case'print':window.print();break;case'pdf':toast(L('প্রিন্ট বক্সে “Save as PDF / PDF হিসেবে সংরক্ষণ” বেছে নিন','In the print box choose “Save as PDF”'));setTimeout(()=>window.print(),700);break;
  case'setPin':openPin('set');break;case'changePin':openPin('change');break;case'removePin':openPin('remove');break;
  case'lockNow':lock();break;case'logout':logout();break;
- case'exportBackup':exportBackup();break;
+ case'exportBackup':exportBackup();if($('#view'))render();break;
+ case'bkLater':ui.bkSnooze=Date.now()+864e5;saveUI();backupBar();break;
+ case'setBkDays':ui.backupDays=+v||0;saveUI();render();backupBar();break;
  
  
  case'toggleNotif':toggleNotif();break;case'askNotifPerm':askNotifPerm();break;case'testNotif':notify(t('notifTestT'),t('notifTestB'));break;case'closeNotice':{const b=$('#noticeBar');if(b)b.hidden=true;break}
@@ -1381,6 +1398,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,k=f.dataset.form;
  if(k==='signup')return submitSignup(f);
+ if(k==='recover')return submitRecover(f);
  if(k==='unlock'){if(f.dataset.busy)return;f.dataset.busy='1';const r=await tryUnlock(toAscii(new FormData(f).get('pin')));
   if(r.ok){$('#lock').hidden=true;$('#lock').innerHTML='';lastActive=Date.now();render();autoCheck();showWelcome()}
   else showLock(r.err==='wait'?t('wait')+dg(r.sec)+' '+t('sec'):r.err==='wrong'?t('pinWrong')+(r.left?' • '+t('left')+dg(r.left):''):t('pinWrong'));return}
@@ -1434,13 +1452,95 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){hiddenAt=Date.now();return}
  if(cryptoKey&&ui.autoLock>0&&hiddenAt&&Date.now()-hiddenAt>ui.autoLock*60000)lock();lastActive=Date.now()});
 setInterval(()=>{if(cryptoKey&&state&&ui.autoLock>0&&Date.now()-lastActive>ui.autoLock*60000)lock()},5000);
-function autoCheck(){fxLoad();dailyNotify();try{const l=+localStorage.getItem(LS_UPD)||0;if(Date.now()-l>43200000&&location.protocol!=='file:'){localStorage.setItem(LS_UPD,String(Date.now()));checkUpdate(false)}}catch(e){}}
+function autoCheck(){backupBar();fxLoad();dailyNotify();try{const l=+localStorage.getItem(LS_UPD)||0;if(Date.now()-l>43200000&&location.protocol!=='file:'){localStorage.setItem(LS_UPD,String(Date.now()));checkUpdate(false)}}catch(e){}}
 
 /* ---------- install ---------- */
 let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
-function installApp(){if(installEvt){installEvt.prompt();installEvt=null;return}toast(location.protocol==='https:'?L('ব্রাউজার মেনু থেকে “Add to Home screen” চাপুন','Use “Add to Home screen” in the browser menu'):L('ইনস্টল করতে অ্যাপটি HTTPS ওয়েবসাইটে রাখতে হবে','Host the app on an HTTPS site to install it'))}
+function installApp(){if(installEvt){installEvt.prompt();installEvt=null;return}
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua),inapp=/FBAN|FBAV|Instagram|Telegram|Line|Messenger|WhatsApp|; wv\)/i.test(ua),https=location.protocol==='https:';
+let body;
+if(!https)body=`<p>${L('ইনস্টল করতে অ্যাপটি HTTPS ওয়েবসাইটে রাখতে হবে।','The app must be on an HTTPS website to install.')}</p>`;
+else if(inapp)body=`<p>${L('এই অ্যাপের ভেতরের ব্রাউজারে ইনস্টল হয় না। লিংকটি কপি করে <b>Chrome</b> এ খুলুন।','This in-app browser cannot install. Copy the link and open it in <b>Chrome</b>.')}</p>`;
+else if(ios)body=`<ol><li>${L('<b>Safari</b> এ খুলুন (Chrome নয়)','Open in <b>Safari</b> (not Chrome)')}</li><li>${L('নিচের <b>Share</b> (⬆) বাটন চাপুন','Tap the <b>Share</b> (⬆) button')}</li><li>${L('<b>Add to Home Screen</b> চাপুন, তারপর <b>Add</b>','Tap <b>Add to Home Screen</b>, then <b>Add</b>')}</li></ol>`;
+else body=`<ol><li>${L('<b>Chrome</b> এ খুলুন (Facebook/Telegram এর ভেতরে নয়)','Open in <b>Chrome</b> (not inside Facebook/Telegram)')}</li><li>${L('উপরে ডানে <b>⋮</b> মেনু চাপুন','Tap the <b>⋮</b> menu at top right')}</li><li>${L('<b>Install app</b> বা <b>Add to Home screen</b> চাপুন','Tap <b>Install app</b> or <b>Add to Home screen</b>')}</li></ol><p class="mut">${L('Samsung Internet: নিচে ☰ মেনু → Add page to → Home screen। যদি অপশন না আসে, পেজটি একবার রিফ্রেশ করে ১০ সেকেন্ড অপেক্ষা করুন।','Samsung Internet: ☰ menu → Add page to → Home screen. If the option is missing, refresh once and wait 10 seconds.')}</p>`;
+openModal(L('অ্যাপ ইনস্টল','Install app'),body)}
+window.addEventListener('appinstalled',()=>{installEvt=null});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+
+/* ---------- cloud backup + PIN recovery (Firebase Auth + Firestore) ---------- */
+let FBC=null,recov=null,cloudDirty=false,cloudBusy=false,cloudLast=0;
+async function fbInit(){if(FBC)return FBC;
+ const B='https://www.gstatic.com/firebasejs/'+FB_VER+'/',FA=await import(B+'firebase-app.js'),AU=await import(B+'firebase-auth.js'),FS=await import(B+'firebase-firestore.js');
+ const app=FA.getApps().length?FA.getApps()[0]:FA.initializeApp(FB_CFG);FBC={AU,FS,auth:AU.getAuth(app),db:FS.getFirestore(app)};return FBC}
+async function fbUser(interactive){const c=await fbInit();await c.auth.authStateReady();if(c.auth.currentUser)return c.auth.currentUser;if(!interactive)return null;
+ const pr=new c.AU.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});const u=(await c.AU.signInWithPopup(c.auth,pr)).user;
+ if(!u.email||!u.emailVerified)throw{code:'email-not-verified'};return u}
+async function gz(str){const raw=new TextEncoder().encode(str);if(!window.CompressionStream)return{b:b64e(raw),z:0};
+ const cs=new CompressionStream('gzip'),w=cs.writable.getWriter();w.write(raw);w.close();return{b:b64e(await new Response(cs.readable).arrayBuffer()),z:1}}
+async function ungz(b,z){const bytes=b64d(b);if(!z)return new TextDecoder().decode(bytes);
+ const ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(bytes);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
+const CH=700000,emptyState=s=>!(s.people.length||s.txns.length);
+async function cloudUpload(o){o=o||{};const u=await fbUser(!!o.interactive);if(!u)throw{code:'need-signin'};
+ const acc=getAcc();if(acc&&acc.email&&u.email.toLowerCase()!==acc.email.toLowerCase())throw{code:'email-mismatch',want:acc.email};
+ const{FS,db}=await fbInit(),R=n=>FS.doc(db,'users',u.uid,'backup',n);
+ if(emptyState(state)&&!o.force){const m=await FS.getDoc(R('meta'));if(m.exists()&&(m.data().people||m.data().txns))throw{code:'empty-local'}}
+ const g=await gz(JSON.stringify({app:'hishab-khata',version:APP_VERSION,data:state})),n=Math.max(1,Math.ceil(g.b.length/CH));
+ for(let i=0;i<n;i++)await FS.setDoc(R('c'+i),{i,d:g.b.slice(i*CH,(i+1)*CH)});
+ await FS.setDoc(R('meta'),{n,z:g.z,len:g.b.length,at:Date.now(),v:APP_VERSION,email:u.email,people:state.people.length,txns:state.txns.length});
+ for(let i=n;i<ui.cloudChunks;i++){try{await FS.deleteDoc(R('c'+i))}catch(e){}}
+ ui.cloudChunks=n;ui.cloudAt=Date.now();ui.cloudErr='';saveUI();return true}
+async function cloudFetch(u){const{FS,db}=await fbInit(),R=n=>FS.doc(db,'users',u.uid,'backup',n),m=await FS.getDoc(R('meta'));if(!m.exists())return null;
+ const meta=m.data();let s='';for(let i=0;i<meta.n;i++){const c=await FS.getDoc(R('c'+i));if(!c.exists())throw{code:'cloud-corrupt'};s+=c.data().d}
+ if(s.length!==meta.len)throw{code:'cloud-corrupt'};let j;try{j=JSON.parse(await ungz(s,meta.z))}catch(e){throw{code:'cloud-corrupt'}}
+ const raw=j&&j.data?j.data:j,data=raw&&Array.isArray(raw.people)?sanitizeState(raw):null;if(!data)throw{code:'cloud-corrupt'};return{data,meta}}
+function cloudErr(e){const c=String(e&&e.code||e&&e.message||'');
+ if(c==='email-mismatch')return L('এই ফোনের অ্যাকাউন্টের ইমেইল '+(e.want||'')+'। ওই Gmail দিয়েই সাইন ইন করুন','This phone\'s account email is '+(e.want||'')+'. Sign in with that Gmail');
+ if(c==='no-cloud')return L('এই Gmail-এর ক্লাউডে কোনো ব্যাকআপ নেই','No cloud backup found for this Gmail');
+ if(c==='need-signin')return L('ক্লাউডের জন্য আবার Google সাইন ইন করুন','Please sign in with Google again for cloud backup');
+ if(c==='empty-local')return L('এই ফোনের ডাটা খালি, তাই ক্লাউডের ডাটা বদলানো হয়নি','Local data is empty, so the cloud copy was not overwritten');
+ if(c==='cloud-corrupt')return L('ক্লাউড ব্যাকআপ অসম্পূর্ণ','The cloud backup is incomplete');
+ if(/permission-denied/.test(c))return L('Firestore-এর নিয়ম (Rules) সেট করা নেই','Firestore rules are not set')+' (permission-denied)';
+ if(/not-found|failed-precondition/.test(c))return L('Firebase-এ Firestore ডাটাবেস তৈরি করা নেই','Firestore database is not created')+' ('+c+')';
+ if(/unavailable|network/.test(c)||!navigator.onLine)return L('ইন্টারনেট সংযোগ দরকার','Internet connection is needed');
+ return googleErr(e)}
+async function cloudSignOut(){try{const c=await fbInit();await c.AU.signOut(c.auth)}catch(e){}}
+async function autoUpload(force){if(cloudBusy||!ui.cloud||!state||!navigator.onLine)return;cloudBusy=true;cloudLast=Date.now();
+ try{await cloudUpload({});cloudDirty=false}catch(e){ui.cloudErr=cloudErr(e);saveUI();if(!autoUpload.warned){autoUpload.warned=1;toast('☁ '+ui.cloudErr)}}finally{cloudBusy=false}}
+const _save=save;save=function(){cloudDirty=true;return _save.apply(this,arguments)};
+setInterval(()=>{if(ui.cloud&&cloudDirty&&state&&Date.now()-cloudLast>600000)autoUpload()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ui.cloud&&cloudDirty&&state)setTimeout(()=>autoUpload(true),1500)});
+async function cloudAction(btn,fn,okMsg){if(btn.dataset.busy)return;btn.dataset.busy='1';btn.disabled=true;
+ try{await fn();if(okMsg)toast(okMsg)}catch(e){ui.cloudErr=cloudErr(e);saveUI();toast('☁ '+ui.cloudErr)}finally{delete btn.dataset.busy;btn.disabled=false;if(state)render()}}
+function cloudOn(btn){fbInit().catch(()=>{});ask(L('আপনার হিসাবের ডাটা Google Firebase সার্ভারে জমা থাকবে, আপনার Gmail দিয়ে সুরক্ষিত। PIN ভুলে গেলে Gmail দিয়ে ডাটা ফেরত আনা যাবে। চালু করবেন?','Your records will be stored on the Google Firebase server, protected by your Gmail. If you forget your PIN you can recover data with Gmail. Turn on?'),()=>cloudAction(btn,async()=>{
+  const u=await fbUser(true),acc=getAcc();
+  if(acc&&acc.email&&acc.email.toLowerCase()!==u.email.toLowerCase()){await cloudSignOut();throw{code:'email-mismatch',want:acc.email}}
+  await cloudUpload({interactive:true});setAcc((acc&&acc.name)||u.displayName||state.settings.shopName,u.email,true);ui.cloud=true;cloudDirty=false;saveUI()},L('ক্লাউড ব্যাকআপ চালু হয়েছে','Cloud backup is on')),L('চালু করুন','Turn on'))}
+function cloudNow(btn){cloudAction(btn,async()=>{await cloudUpload({interactive:true});cloudDirty=false},L('ক্লাউডে ব্যাকআপ হয়েছে','Backed up to cloud'))}
+function cloudRestore(btn){ask(L('এই ফোনের বর্তমান ডাটা ক্লাউডের ডাটা দিয়ে বদলে যাবে। নিশ্চিত?','Data on this phone will be replaced by the cloud copy. Sure?'),()=>cloudAction(btn,async()=>{
+  const u=await fbUser(true),acc=getAcc();if(acc&&acc.email&&acc.email.toLowerCase()!==u.email.toLowerCase())throw{code:'email-mismatch',want:acc.email};
+  const r=await cloudFetch(u);if(!r)throw{code:'no-cloud'};state=r.data;await save();cloudDirty=false},L('ক্লাউড থেকে ডাটা ফেরত এসেছে','Data restored from cloud')),L('ফেরত আনুন','Restore'))}
+function cloudOff(){ui.cloud=false;saveUI();render();toast(L('ক্লাউড ব্যাকআপ বন্ধ','Cloud backup is off'))}
+function cloudDelete(btn){ask(L('ক্লাউডে জমা সব ডাটা স্থায়ীভাবে মুছে যাবে। আর ফেরত আনা যাবে না। নিশ্চিত?','All data stored in the cloud will be permanently deleted. Sure?'),()=>cloudAction(btn,async()=>{
+  const u=await fbUser(true),{FS,db}=await fbInit(),R=n=>FS.doc(db,'users',u.uid,'backup',n),m=await FS.getDoc(R('meta')),n=m.exists()?m.data().n:ui.cloudChunks;
+  for(let i=0;i<n;i++){try{await FS.deleteDoc(R('c'+i))}catch(e){}}await FS.deleteDoc(R('meta'));ui.cloud=false;ui.cloudAt=0;ui.cloudChunks=0;saveUI();await cloudSignOut()},L('ক্লাউডের ডাটা মুছে গেছে','Cloud data deleted')),L('মুছুন','Delete'))}
+function cloudCard(){return `<div class="card"><h3>☁️ ${L('ক্লাউড ব্যাকআপ','Cloud backup')}</h3>${ui.cloud?`<p class="pos">✔ ${L('চালু। পরিবর্তন হলে নিজে নিজে ব্যাকআপ হয়।','On. Changes are backed up automatically.')}</p><p class="mut">${L('শেষ ক্লাউড ব্যাকআপ','Last cloud backup')}: ${ui.cloudAt?esc(dstr(ui.cloudAt)):L('এখনো হয়নি','not yet')}</p>${ui.cloudErr?`<p class="neg">${esc(ui.cloudErr)}</p>`:''}<button class="btn pri" data-act="cloudNow">${L('এখনই ব্যাকআপ','Back up now')}</button><button class="btn" data-act="cloudRestore">${L('ক্লাউড থেকে ফেরত আনুন','Restore from cloud')}</button><button class="btn" data-act="cloudOff">${L('বন্ধ করুন','Turn off')}</button><button class="btn dng" data-act="cloudDelete">${L('ক্লাউডের ডাটা মুছুন','Delete cloud data')}</button>`:`<p class="mut">${L('ডাটা আপনার Gmail দিয়ে সুরক্ষিত Firebase সার্ভারে জমা থাকবে। ফোন হারালে বা PIN ভুলে গেলে Gmail দিয়ে ডাটা ফেরত আনা যাবে।','Your data is kept on a Firebase server protected by your Gmail. If you lose the phone or forget the PIN you can recover it with Gmail.')}</p><button class="btn pri" data-act="cloudOn">${L('ক্লাউড ব্যাকআপ চালু করুন','Turn on cloud backup')}</button>`}</div>
+ `}
+function showRecover(msg,step){const l=$('#lock');l.hidden=false;const head=`<img class="lk-logo" src="${LOGO}" alt="AKRM Khata"><div class="lk-tag">${L('ডাটা ফেরত আনুন','Recover your data')}</div>`;
+ if(step===2&&recov){const m=recov.meta,pin=(n,lab)=>`<input name="${n}" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="${lab}" required>`;
+  l.innerHTML=`<form class="lockbox" data-form="recover" novalidate>${head}<p class="pos">✔ ${esc(recov.user.email)}</p><p class="mut">${L('ক্লাউড ব্যাকআপ','Cloud backup')}: ${esc(dstr(m.at))} • ${dg(m.people||0)} ${L('জন','people')} • ${dg(m.txns||0)} ${L('লেনদেন','entries')}</p>${pin('new',L('নতুন ৬ সংখ্যার PIN','New 6-digit PIN'))}${pin('new2',L('PIN আবার লিখুন','Repeat PIN'))}<button class="btn pri" type="submit">${L('ডাটা ফেরত আনুন ও নতুন PIN সেট করুন','Restore data and set new PIN')}</button><button class="btn" type="button" data-act="recoverBack">${L('বাতিল','Cancel')}</button><p class="neg">${esc(msg||'')}</p><p class="mut"><b>${L('সতর্কতা: এই ফোনের বর্তমান ডাটা ক্লাউডের ডাটা দিয়ে বদলে যাবে।','Warning: data on this phone will be replaced by the cloud copy.')}</b></p></form>`;const i=$('#lock input[name=new]');if(i)i.focus();return}
+ fbInit().catch(()=>{});l.innerHTML=`<div class="lockbox">${head}<p class="mut">${L('যে Gmail দিয়ে ক্লাউড ব্যাকআপ চালু করেছিলেন, সেটা দিয়ে সাইন ইন করুন। তারপর নতুন PIN দিতে পারবেন।','Sign in with the Gmail you used for cloud backup. Then you can set a new PIN.')}</p><button class="btn pri" data-act="recoverGo">🔵 ${L('Google দিয়ে সাইন ইন','Sign in with Google')}</button><button class="btn" data-act="recoverBack">${L('ফিরে যান','Back')}</button><p class="neg">${esc(msg||'')}</p><p class="mut">${L('ক্লাউড ব্যাকআপ আগে চালু করা না থাকলে ডাটা ফেরত আনা সম্ভব নয়।','If cloud backup was never turned on, the data cannot be recovered.')}</p></div>`}
+async function recoverGo(btn){if(btn.dataset.busy)return;btn.dataset.busy='1';btn.disabled=true;
+ try{const u=await fbUser(true),acc=getAcc();if(acc&&acc.email&&acc.email.toLowerCase()!==u.email.toLowerCase()){await cloudSignOut();throw{code:'email-mismatch',want:acc.email}}
+  const r=await cloudFetch(u);if(!r)throw{code:'no-cloud'};recov={user:{email:u.email,name:u.displayName||''},data:r.data,meta:r.meta};showRecover('',2)}
+ catch(e){showRecover(cloudErr(e),1)}}
+function recoverBack(){recov=null;let p=null;try{p=JSON.parse(localStorage.getItem(LS_DATA))}catch(e){}if(p&&p.enc)showLock('');else showSignup('')}
+async function submitRecover(f){if(!recov||submitRecover.busy)return;const fd=new FormData(f),a=toAscii(fd.get('new')),b=toAscii(fd.get('new2'));
+ if(!/^\d{6}$/.test(a))return showRecover(t('pinBad'),2);if(a!==b)return showRecover(t('pinMis'),2);
+ submitRecover.busy=true;try{const salt=crypto.getRandomValues(new Uint8Array(16)),key=await derive(a,salt);state=recov.data;cryptoSalt=salt;cryptoKey=key;await save();setFail({n:0,until:0});
+  setAcc((getAcc()&&getAcc().name)||recov.user.name||state.settings.shopName,recov.user.email,true);ui.pinLen=6;ui.pinAsked=ui.signupAsked=true;ui.cloud=true;ui.cloudAt=recov.meta.at||Date.now();ui.cloudErr='';saveUI();recov=null;cloudDirty=false;enterApp()}
+ finally{submitRecover.busy=false}}
 
 /* ---------- boot ---------- */
 function boot(){
