@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://*.google.com; style-src 'unsafe-inline'; img-src 'self' data:; frame-src https://*.firebaseapp.com https://accounts.google.com https://*.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com; form-action 'none'; base-uri 'none'">
+<title>AKRM অ্যাডমিন</title>
+<style>
+:root{--bg:#eef6f6;--card:#fff;--ink:#12233d;--mut:#5b6b80;--bd:#d5e3e3;--navy:#14284b;--gold:#f5c518;--teal:#0f7b6c;--red:#c0392b;--ok:#1a7f37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--gold)}
+header h1{font-size:18px;margin:0}
+header small{display:block;color:#b9c6dc;font-size:12px;word-break:break-all}
+main{max-width:720px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 14px}
+.card h2{font-size:17px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;border:1px solid var(--bd);background:#eaf5f4;color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;margin:6px 6px 0 0}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+button.dan{background:#fdeaea;border-color:#e8b4ae;color:var(--red)}
+button:disabled{opacity:.55}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tabs button{flex:1;margin:0;padding:11px 8px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mut{color:var(--mut);font-size:13px}
+.u{border-top:1px solid var(--bd);padding:12px 0}
+.u:first-child{border-top:0}
+.em{font-weight:600;word-break:break-all}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin-left:6px;font-weight:600}
+.b-ok{background:#dff3e4;color:var(--ok)}.b-ex{background:#fdeaea;color:var(--red)}.b-ba{background:#e9eef5;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#12233d;color:#fff;padding:11px 16px;border-radius:12px;max-width:90%;display:none;z-index:9}
+.hide{display:none!important}
+.center{text-align:center;padding:30px 10px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>⭐ AKRM অ্যাডমিন</h1><small id="who"></small></div>
+  <button id="out" class="hide">লগআউট</button>
+</header>
+<main>
+  <div id="login" class="card center">
+    <p>অ্যাডমিন হিসেবে প্রবেশ করতে আপনার Gmail দিয়ে সাইন-ইন করুন।</p>
+    <button id="in" class="pri">Google দিয়ে সাইন-ইন</button>
+    <p id="err" class="mut"></p>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="tabs"><button data-tab="users" class="on">ব্যবহারকারী</button><button data-tab="cfg">পেমেন্ট ও দাম</button></div>
+
+    <section id="t-users">
+      <div class="card">
+        <h2>➕ Premium দিন বা মেয়াদ বাড়ান</h2>
+        <label>ব্যবহারকারীর Gmail</label>
+        <input id="gm" type="email" placeholder="rahim@gmail.com" autocapitalize="none" autocomplete="off">
+        <label>কত মাস</label>
+        <select id="mo"><option value="1">১ মাস</option><option value="3" selected>৩ মাস</option><option value="6">৬ মাস</option><option value="12">১২ মাস</option></select>
+        <div class="row2">
+          <div><label>কাস্টমারের সীমা (ঐচ্ছিক)</label><input id="mc" type="number" min="0" placeholder="খালি = সীমাহীন"></div>
+          <div><label>সরবরাহকারীর সীমা (ঐচ্ছিক)</label><input id="ms" type="number" min="0" placeholder="খালি = সীমাহীন"></div>
+        </div>
+        <label>নিজের জন্য নোট (ঐচ্ছিক, ব্যবহারকারী দেখবে না)</label>
+        <input id="nt" maxlength="120" placeholder="যেমন: bKash ৩০০ টাকা, ২১ ডিসেম্বর">
+        <button id="grant" class="pri">Premium চালু করুন</button>
+        <p class="mut">যার মেয়াদ এখনো চলছে, তার আগের মেয়াদের শেষ থেকেই নতুন মাস যোগ হবে।</p>
+      </div>
+      <div class="card">
+        <h2>সব ব্যবহারকারী <span id="cnt" class="mut"></span></h2>
+        <button id="reload">🔄 তালিকা আনুন</button>
+        <div id="list"></div>
+      </div>
+    </section>
+
+    <section id="t-cfg" class="hide">
+      <div class="card">
+        <h2>পেমেন্ট নম্বর ও নোট</h2>
+        <label>পেমেন্ট নম্বর (বিকাশ/নগদ)</label><input id="payNumber" inputmode="tel">
+        <label>WhatsApp নম্বর (খালি = পেমেন্ট নম্বর)। বিদেশি হলে + দিয়ে শুরু করুন</label><input id="contact" inputmode="tel">
+        <label>নোট (যেমন: bKash Send Money)</label><input id="note" maxlength="120">
+        <label>বিদেশ থেকে পেমেন্টের তথ্য (Wise / PayPal / ব্যাংক)</label><input id="intlNote" maxlength="200">
+      </div>
+      <div class="card">
+        <h2>দাম (টাকা)</h2>
+        <div class="row2">
+          <div><label>১ মাস</label><input id="price1" type="number" min="0"></div>
+          <div><label>৩ মাস</label><input id="price3" type="number" min="0"></div>
+          <div><label>৬ মাস</label><input id="price6" type="number" min="0"></div>
+          <div><label>১২ মাস</label><input id="price12" type="number" min="0"></div>
+        </div>
+        <p class="mut">খালি রাখলে ৩ মাসের দাম ৳২৪৯ দেখাবে, বাকিগুলো "অ্যাডমিনের সাথে কথা বলে ঠিক হবে"।</p>
+      </div>
+      <div class="card">
+        <h2>দাম (ডলার, বিদেশিদের জন্য)</h2>
+        <div class="row2">
+          <div><label>১ মাস ($)</label><input id="usd1" type="number" min="0" step="0.5"></div>
+          <div><label>৩ মাস ($)</label><input id="usd3" type="number" min="0" step="0.5"></div>
+          <div><label>৬ মাস ($)</label><input id="usd6" type="number" min="0" step="0.5"></div>
+          <div><label>১২ মাস ($)</label><input id="usd12" type="number" min="0" step="0.5"></div>
+        </div>
+        <button id="savecfg" class="pri">সংরক্ষণ করুন</button>
+        <p class="mut">সংরক্ষণের পর ব্যবহারকারীদের অ্যাপে ১২ ঘণ্টার মধ্যে নতুন তথ্য আসবে। অথবা তারা "প্ল্যান যাচাই করুন" চাপলেই এখনই আসবে।</p>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script type="module">
+const ADMIN_EMAIL='akramhossen786bd@gmail.com';
+const FB_CFG={apiKey:"AIzaSyBHua_FuUxHhdJLOGriniQfSRyGfMJoGKs",authDomain:"akrm-hisab-khata.firebaseapp.com",projectId:"akrm-hisab-khata",appId:"1:219677853547:web:e24664fd8306ac9c94ee2e"};
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const $=s=>document.querySelector(s);
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let FA,AU,FS,auth,db;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+function addMonths(ms,m){const d=new Date(ms),day=d.getDate();d.setMonth(d.getMonth()+m);if(d.getDate()!==day)d.setDate(0);return d.getTime()}
+function fmt(ms){const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const expOf=x=>{const e=x&&x.expiresAt;return e&&typeof e.toMillis==='function'?e.toMillis():(Number(e)>0?Number(e):0)};
+
+async function boot(){
+  try{
+    FA=await import(B+'firebase-app.js');AU=await import(B+'firebase-auth.js');FS=await import(B+'firebase-firestore.js');
+    const app=FA.getApps().length?FA.getApps()[0]:FA.initializeApp(FB_CFG);
+    auth=AU.getAuth(app);db=FS.getFirestore(app);
+    await auth.authStateReady();
+    gate(auth.currentUser);
+  }catch(e){$('#err').textContent='লোড হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।'}
+}
+function gate(u){
+  const ok=u&&u.emailVerified&&String(u.email||'').toLowerCase()===ADMIN_EMAIL;
+  $('#login').classList.toggle('hide',!!ok);$('#panel').classList.toggle('hide',!ok);$('#out').classList.toggle('hide',!u);
+  $('#who').textContent=u?(u.email||''):'';
+  if(u&&!ok){$('#err').textContent='এই Gmail অ্যাডমিন নয়। অ্যাডমিনের Gmail দিয়ে ঢুকুন।'}
+  if(ok){loadList();loadCfg()}
+}
+$('#in').addEventListener('click',async()=>{
+  $('#err').textContent='';
+  try{const p=new AU.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});const r=await AU.signInWithPopup(auth,p);gate(r.user)}
+  catch(e){$('#err').textContent='সাইন-ইন হয়নি: '+(e&&e.code||'')}
+});
+$('#out').addEventListener('click',async()=>{await AU.signOut(auth);$('#err').textContent='';gate(null)});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#t-users').classList.toggle('hide',b.dataset.tab!=='users');$('#t-cfg').classList.toggle('hide',b.dataset.tab!=='cfg')}));
+
+const planRef=em=>FS.doc(db,'akrmPlans',em);
+function denied(e){toast(e&&e.code==='permission-denied'?'অনুমতি নেই: Firestore Rules-এ অ্যাডমিন লেখার অনুমতি বসাননি':'ত্রুটি: '+(e&&e.code||e))}
+
+async function loadList(){
+  const box=$('#list');box.innerHTML='<p class="mut">লোড হচ্ছে…</p>';
+  try{
+    const snap=await FS.getDocs(FS.collection(db,'akrmPlans'));const rows=[];
+    snap.forEach(d=>rows.push({id:d.id,x:d.data()||{}}));
+    rows.sort((a,b)=>expOf(b.x)-expOf(a.x));
+    $('#cnt').textContent='('+bn(rows.length)+' জন)';
+    if(!rows.length){box.innerHTML='<p class="mut">এখনো কেউ নেই।</p>';return}
+    const now=Date.now();
+    box.innerHTML=rows.map(r=>{
+      const e=expOf(r.x),prem=r.x.plan==='premium',live=prem&&e>now,left=Math.ceil((e-now)/864e5);
+      const b=live?'<span class="badge b-ok">Premium</span>':prem?'<span class="badge b-ex">মেয়াদ শেষ</span>':'<span class="badge b-ba">Basic</span>';
+      const lim=(r.x.maxCustomers||r.x.maxSuppliers)?`<div class="mut">সীমা: কাস্টমার ${r.x.maxCustomers?bn(r.x.maxCustomers):'∞'}, সরবরাহকারী ${r.x.maxSuppliers?bn(r.x.maxSuppliers):'∞'}</div>`:'';
+      return `<div class="u"><div class="em">${esc(r.id)}${b}</div>
+        <div class="mut">${e?'মেয়াদ: '+fmt(e)+(live?' ('+bn(left)+' দিন বাকি)':''):'মেয়াদ নেই'}${r.x.note?' • '+esc(r.x.note):''}</div>${lim}
+        <div><button data-ext="1" data-id="${esc(r.id)}">+১ মাস</button><button data-ext="3" data-id="${esc(r.id)}">+৩ মাস</button><button data-ext="6" data-id="${esc(r.id)}">+৬ মাস</button><button data-ext="12" data-id="${esc(r.id)}">+১২ মাস</button>
+        <button class="dan" data-rev="1" data-id="${esc(r.id)}">Premium বাতিল</button><button class="dan" data-del="1" data-id="${esc(r.id)}">মুছুন</button></div></div>`}).join('');
+  }catch(e){box.innerHTML='';denied(e)}
+}
+$('#reload').addEventListener('click',loadList);
+
+async function grant(em,months,extra){
+  const ref=planRef(em),cur=await FS.getDoc(ref);let base=Date.now();
+  if(cur.exists()){const x=cur.data()||{},e=expOf(x);if(x.plan==='premium'&&e>base)base=e}
+  const exp=addMonths(base,months);
+  const data={plan:'premium',expiresAt:FS.Timestamp.fromMillis(exp),updatedAt:FS.Timestamp.fromMillis(Date.now())};
+  if(extra){for(const k of ['maxCustomers','maxSuppliers','note']){if(extra[k]!==undefined)data[k]=extra[k]===null?FS.deleteField():extra[k]}}
+  await FS.setDoc(ref,data,{merge:true});return exp;
+}
+$('#grant').addEventListener('click',async()=>{
+  const em=$('#gm').value.trim().toLowerCase();
+  if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(em)){toast('সঠিক Gmail লিখুন');return}
+  const m=Number($('#mo').value),num=v=>{v=String(v).trim();return v===''?null:Math.max(0,Math.floor(Number(v))||0)||null};
+  const note=$('#nt').value.trim().slice(0,120)||null;
+  const btn=$('#grant');btn.disabled=true;
+  try{const exp=await grant(em,m,{maxCustomers:num($('#mc').value),maxSuppliers:num($('#ms').value),note});
+    toast('✔ '+em+' → Premium, মেয়াদ '+fmt(exp));$('#gm').value='';$('#nt').value='';await loadList()}
+  catch(e){denied(e)}finally{btn.disabled=false}
+});
+$('#list').addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b)return;const id=b.dataset.id;if(!id)return;b.disabled=true;
+  try{
+    if(b.dataset.ext){const exp=await grant(id,Number(b.dataset.ext));toast('✔ নতুন মেয়াদ '+fmt(exp))}
+    else if(b.dataset.rev){if(!confirm(id+' এর Premium বাতিল করবেন?')){b.disabled=false;return}
+      await FS.setDoc(planRef(id),{plan:'basic',expiresAt:FS.Timestamp.fromMillis(Date.now()),updatedAt:FS.Timestamp.fromMillis(Date.now())},{merge:true});toast('Premium বাতিল হয়েছে')}
+    else if(b.dataset.del){if(!confirm(id+' এর ডকুমেন্ট মুছে ফেলবেন?')){b.disabled=false;return}
+      await FS.deleteDoc(planRef(id));toast('মুছে ফেলা হয়েছে')}
+    await loadList();
+  }catch(e){denied(e);b.disabled=false}
+});
+
+const SF=['payNumber','contact','note','intlNote'],NF=['price1','price3','price6','price12','usd1','usd3','usd6','usd12'];
+async function loadCfg(){
+  try{const d=await FS.getDoc(FS.doc(db,'akrmConfig','payment'));const x=d.exists()?(d.data()||{}):{};
+    SF.concat(NF).forEach(k=>{$('#'+k).value=x[k]==null?'':x[k]})}catch(e){denied(e)}
+}
+$('#savecfg').addEventListener('click',async()=>{
+  const data={};
+  SF.forEach(k=>{const v=$('#'+k).value.trim();data[k]=v?v:FS.deleteField()});
+  NF.forEach(k=>{const v=$('#'+k).value.trim(),n=Number(v);data[k]=(v!==''&&isFinite(n)&&n>0)?n:FS.deleteField()});
+  const b=$('#savecfg');b.disabled=true;
+  try{await FS.setDoc(FS.doc(db,'akrmConfig','payment'),data,{merge:true});toast('✔ সংরক্ষিত হয়েছে')}catch(e){denied(e)}finally{b.disabled=false}
+});
+boot();
+</script>
+</body>
+</html>
